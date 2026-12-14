@@ -10,7 +10,7 @@ const widths = [
 
 async function open(page: Page, viewport: (typeof widths)[number]) {
   await page.setViewportSize(viewport);
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("#screen").scrollIntoViewIfNeeded();

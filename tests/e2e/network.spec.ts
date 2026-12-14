@@ -14,7 +14,7 @@ test("interactive demo performs no fetch, XHR, WebSocket, or external request", 
       externalRequests.push(request.url());
   });
 
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.locator("#screen").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: /辞書を開く/ }).click();
   await page.getByRole("searchbox", { name: "辞書を検索" }).fill("読書");

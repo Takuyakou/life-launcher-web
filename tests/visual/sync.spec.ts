@@ -16,7 +16,7 @@ for (const viewport of [
     await page.emulateMedia({ reducedMotion: "reduce" });
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     const metrics: Record<string, unknown> = {};
@@ -150,7 +150,7 @@ for (const viewport of [
 
 test("medium Today3 uses two stable columns", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic/");
   const picker = page.getByRole("dialog", { name: "今日やるものを選ぶ" });
   await page.locator(".dl-today-add").click();
   await picker

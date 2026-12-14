@@ -33,7 +33,7 @@ const finishAndExtend = async (page: Page) => {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("#screen").scrollIntoViewIfNeeded();

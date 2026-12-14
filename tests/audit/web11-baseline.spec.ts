@@ -19,7 +19,7 @@ for (const viewport of [
     await mkdir(output, { recursive: true });
     await page.setViewportSize(viewport);
     await page.clock.setFixedTime(new Date("2026-09-08T03:00:00Z"));
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.emulateMedia({ reducedMotion: "reduce" });

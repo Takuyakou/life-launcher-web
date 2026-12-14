@@ -4,7 +4,7 @@ const todayCard = (page: Page, label: string) =>
   page.getByRole("article", { name: label, exact: true });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 });

@@ -20,7 +20,7 @@ const removeFromToday = async (page: Page, label: string) => {
 };
 
 async function loadV13(page: Page) {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(
     ([storageKey, value]) => localStorage.setItem(storageKey, value),
     [key, raw],
@@ -161,7 +161,7 @@ test("core journey runs without console errors, failed assets or network traffic
       problems.push(`external:${request.url()}`);
   });
 
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await settleFonts(page);
   await page.reload();

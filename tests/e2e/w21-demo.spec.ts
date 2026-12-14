@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const open = async (page: Page, width = 1440, height = 1000) => {
   await page.setViewportSize({ width, height });
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.evaluate(() => document.fonts.ready);

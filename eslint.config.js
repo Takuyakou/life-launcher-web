@@ -8,6 +8,7 @@ export default tseslint.config(
   { ignores: ["dist", "playwright-report", "test-results"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  { files: ["src/web/**/*.js"], languageOptions: { globals: globals.browser } },
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: {

@@ -12,7 +12,7 @@ test("captures hover, focus, pressed, disabled and Danger states", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("#screen").scrollIntoViewIfNeeded();

@@ -19,7 +19,7 @@ const openSection = async (
 test("core journey keeps Project, NextStep and Wishlist sources after Today execution", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("#screen").scrollIntoViewIfNeeded();

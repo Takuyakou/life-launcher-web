@@ -25,7 +25,7 @@ for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.clock.setFixedTime(new Date("2026-11-02T03:00:00Z"));
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.locator("#screen").scrollIntoViewIfNeeded();

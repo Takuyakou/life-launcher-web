@@ -12,7 +12,7 @@ for (const width of [1366, 1440, 1920, 390]) {
   test(`early completion dialog at ${width}`, async ({ page }) => {
     const height = width === 390 ? 844 : 900;
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page

@@ -5,7 +5,7 @@ const gold = "rgb(231, 185, 77)";
 const victoryRest = "rgba(231, 185, 77, 0.5)";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.locator("#screen").scrollIntoViewIfNeeded();
