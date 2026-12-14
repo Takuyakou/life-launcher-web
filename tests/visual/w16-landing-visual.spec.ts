@@ -23,7 +23,7 @@ for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.clock.setFixedTime(new Date("2026-09-09T01:00:00Z"));
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.evaluate(() => document.fonts.ready);
@@ -91,7 +91,7 @@ test("W21 landing text keeps a 4.5:1 contrast on its background", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.evaluate(() => document.fonts.ready);

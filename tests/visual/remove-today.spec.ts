@@ -17,7 +17,7 @@ for (const [width, columns] of [
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
 

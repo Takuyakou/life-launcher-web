@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const storageKey = "life-launcher-web-demo:v3";
 
 test("fresh visitors see consistent, general sample content", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
@@ -51,7 +51,7 @@ test("fresh visitors see consistent, general sample content", async ({ page }) =
 });
 
 test("existing saved projects and text survive a new seed", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate((key) => {
     localStorage.clear();
     const state = {

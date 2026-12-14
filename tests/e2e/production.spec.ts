@@ -56,7 +56,7 @@ test("production bundle works under shipped CSP without runtime network or conso
       headers: { ...response.headers(), ...headers },
     });
   });
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.locator("#screen").scrollIntoViewIfNeeded();
 
   const timer = page.getByRole("region", { name: "デモタイマー" });

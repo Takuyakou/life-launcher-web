@@ -12,7 +12,7 @@ test("captures expanded desktop states and layout metrics", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.screenshot({
@@ -138,7 +138,7 @@ for (const viewport of [
   }) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/classic/");
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.screenshot({

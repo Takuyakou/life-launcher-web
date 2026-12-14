@@ -4,7 +4,7 @@ const RELEASES = "https://github.com/Takuyakou/life-launcher/releases/latest";
 
 const open = async (page: Page, width = 1440, height = 900) => {
   await page.setViewportSize({ width, height });
-  await page.goto("/");
+  await page.goto("/classic/");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.evaluate(() => document.fonts.ready);

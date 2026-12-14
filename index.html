@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#161512" />
+    <meta name="theme-color" content="#121312" />
     <meta
       name="description"
-      content="迷っているときに今やる一手を示し、必要なものを開いて開始まで連れていくWindowsアプリ Life LauncherのWeb Demo。"
+      content="やりたいことを、今やる一手に。Life Launcher は、今日やることを3つまで選び、必要なアプリや資料を開いてすぐに始められる Windows アプリです。ブラウザでタイマーや手順書を試せます。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Life Launcher" />
     <meta
       property="og:description"
-      content="『何をしよう？』を『今これをやる』に変えるWindowsアプリ。ブラウザで開始までの流れを体験できます。"
+      content="やりたいことを、今やる一手に。今日の3件を選び、タイマーや手順書をブラウザで体験できます。"
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://life-launcher-web.takuyakou.workers.dev/og-image.png" />
     <meta property="og:url" content="https://life-launcher-web.takuyakou.workers.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Life Launcher" />
@@ -23,14 +23,221 @@
     <title>Life Launcher | 今やる一手を決める</title>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main>
-        <h1>Life Launcher</h1>
-        <p>「何をしよう？」を「今これをやる」に変えるWindowsアプリ。</p>
-        <p>このWeb Demoを利用するにはJavaScriptを有効にしてください。</p>
-      </main>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="hero" id="top">
+      <div id="panorama" aria-hidden="true"></div>
+      <div class="shade"></div>
+      <div class="noise"></div>
+      <header class="wrap">
+        <a class="brand" href="#top"
+          ><img class="logo" alt="" src="/src/assets/brand.svg" /> Life Launcher</a
+        >
+        <nav aria-label="メインナビゲーション">
+          <a href="#demo">デモ</a><a href="#flow">使い方</a><a href="#diff">よくある質問</a
+          ><a href="https://github.com/Takuyakou/life-launcher" target="_blank" rel="noopener"
+            >GitHub <i data-i="arrow"></i></a
+          ><a class="btn small" href="#get"
+            ><i data-i="download"></i><span class="actionText">Windows版</span></a
+          >
+        </nav>
+      </header>
+      <div class="wrap intro">
+        <div>
+          <h1>
+            やりたいことを、<br /><a class="keyphrase" href="#demo" aria-label="今やる一手をデモで試す"
+              >今やる一手<svg
+                aria-hidden="true"
+                viewBox="0 0 320 12"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                <path d="M2 9 Q141 -2 318 6 Q169 2 2 11" fill="#ebbb6e" />
+                <path
+                  class="draw"
+                  d="M2 9 Q142 -2 314 6"
+                  pathLength="1"
+                  stroke="#ffda7c"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                /></svg></a
+            >に。
+          </h1>
+          <p>今日やることを3つまで選んで、まずは5分。<br />タイマーと一緒に、アプリや資料も開きます。</p>
+          <div class="actions">
+            <a href="#demo" class="btn primary"
+              ><i data-i="play"></i><span class="actionText">ブラウザで試す</span></a
+            ><a
+              href="https://github.com/Takuyakou/life-launcher/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn"
+              ><i data-i="download"></i><span class="actionText">Windows版を入手</span></a
+            >
+          </div>
+        </div>
+        <div class="scene">
+          <span id="label" aria-live="polite" aria-atomic="true"></span
+          ><button aria-label="前の景色" data-a="prev"><i data-i="chevronLeft"></i></button
+          ><button class="next" aria-label="次の景色" data-a="next">
+            <i data-i="chevronRight"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <main class="wrap">
+      <section id="demo" class="demo" aria-label="操作デモ">
+        <div class="between demobar">
+          <div class="flex">
+            <b>操作デモ</b><small>サンプルデータで自由に試せます。変更はこのページ内だけです。</small>
+          </div>
+          <div class="group">
+            <button
+              class="ghost speedSwitch"
+              title="オンで30倍速、オフで等速"
+              id="speed"
+              data-a="speed"
+              role="switch"
+              aria-label="タイマー30倍速"
+              aria-checked="true"
+            >
+              <i aria-hidden="true"></i><span><span class="speedWord">タイマー </span>30倍速</span
+              ><span class="onoff" aria-hidden="true">ON</span></button
+            ><button class="ghost" data-a="reset"><i data-i="refresh"></i>リセット</button>
+          </div>
+        </div>
+        <div class="window app" id="app">
+          <div class="between topbar">
+            <button class="brand" data-a="home">
+              <img class="logo" alt="" src="/src/assets/brand.svg" />
+              <span class="brandname">Life Launcher</span></button
+            ><button class="box finder" data-a="find">
+              <i data-i="search"></i>検索<kbd>Ctrl F</kbd>
+            </button>
+            <div class="group">
+              <button class="navtab active" data-a="home"><i data-i="home"></i>ホーム</button
+              ><button class="navtab" data-a="records"><i data-i="records"></i>記録</button
+              ><button class="navtab" data-a="guide"><i data-i="book"></i>手順書</button
+              ><button data-a="theme" aria-label="景色を変える" title="景色を変える">
+                <i data-i="mountain"></i>
+              </button>
+            </div>
+          </div>
+          <div id="home" class="layout">
+            <aside data-zone="4">
+              <button class="box" data-a="dict"><i data-i="grid"></i>辞書を開く</button>
+              <h4>アプリ</h4>
+              <button data-a="link:メール"><i data-i="mail"></i>メール</button
+              ><button data-a="link:メモ"><i data-i="edit"></i>メモ</button>
+              <h4>資料・フォルダ</h4>
+              <button data-a="link:写真フォルダ"><i data-i="folder"></i>写真フォルダ</button
+              ><button data-a="guide"><i data-i="book"></i>手順書</button>
+              <h4>よく使うサイト</h4>
+              <button data-a="link:カレンダー"><i data-i="grid"></i>カレンダー</button
+              ><button data-a="link:天気予報"><i data-i="link"></i>天気予報</button>
+            </aside>
+            <div class="work">
+              <div class="deck">
+                <div class="launch" id="launch" data-zone="1"></div>
+                <div class="today" id="today" data-zone="2"></div>
+              </div>
+              <div id="list" data-zone="3"></div>
+            </div>
+          </div>
+          <div id="records" hidden></div>
+          <div id="guide" hidden></div>
+          <span id="sortStatus" role="status"></span>
+          <div id="hint" role="status"></div>
+        </div>
+        <div class="notes" id="notes"></div>
+      </section>
+      <section id="flow">
+        <div class="caption">使い方</div>
+        <h2>始めるまでの、3ステップ。</h2>
+        <div class="story">
+          <article tabindex="0">
+            <div class="sample">
+              <div class="paper one">
+                <div><i data-i="edit"></i>メールを整理する</div>
+                <div><i data-i="chevronRight"></i>メールを1通だけ返す</div>
+              </div>
+            </div>
+            <h3>01　次の一手を書いておく</h3>
+            <p>「メールを整理する」を「1通だけ返す」まで小さく。次に開くとき、すぐ手を動かせます。</p>
+          </article>
+          <article tabindex="0">
+            <div class="sample">
+              <div class="paper two">
+                <div><i data-i="book"></i>本を1ページ読む</div>
+                <div><i data-i="edit"></i>メールを1通だけ返す</div>
+                <div><i data-i="heart"></i>ストレッチをする</div>
+              </div>
+            </div>
+            <h3>02　今日の3件を選ぶ</h3>
+            <p>候補から今日やるものだけを選びます。ひとつだけでも大丈夫です。</p>
+          </article>
+          <article tabindex="0">
+            <div class="sample">
+              <div class="sampletime"><strong>05:00</strong><span>▶　5分で始める</span></div>
+            </div>
+            <h3>03　まずは5分、始める</h3>
+            <p>タイマーと一緒に仕事道具が開きます。5分たったら、続けるか、ここで終えるかを選べます。</p>
+          </article>
+        </div>
+      </section>
+      <section id="diff" class="scope">
+        <div>
+          <div class="caption">よくある質問</div>
+          <h2>使い始める前に。</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>デモとWindows版の違いは？<i aria-hidden="true" class="disclosure"></i></summary>
+            <p><span>デモでは一手を選びタイマーを動かし、記録や手順書を見る流れを試せます。</span></p>
+          </details>
+          <details>
+            <summary>デモの変更は保存されますか？<i aria-hidden="true" class="disclosure"></i></summary>
+            <p><span>このデモではページを再読み込みすると元に戻ります。</span></p>
+          </details>
+          <details>
+            <summary>どの環境で使えますか？<i aria-hidden="true" class="disclosure"></i></summary>
+            <p>
+              <span>デスクトップアプリはWindows 10 / 11（x64）用で、WebView2 Runtimeを使用します。</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              手順書とクリップ集はどう使いますか？<i aria-hidden="true" class="disclosure"></i>
+            </summary>
+            <p>
+              <span
+                >手順書で作業の手順や資料を確認し、クリップ集にあとで読みたい記事をまとめられます。デモの「手順書」からサンプルの資料を開いてみてください。</span
+              >
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="end" id="get">
+        <canvas width="1400" height="600"></canvas>
+        <h2>今日の一手を、始めよう。</h2>
+        <a
+          href="https://github.com/Takuyakou/life-launcher/releases/latest"
+          class="btn primary"
+          target="_blank"
+          rel="noopener"
+          ><i data-i="download"></i><span class="actionText">Windows版を入手</span></a
+        ><small>Windows 10 / 11（x64）・ GitHub Releases</small>
+      </section>
+      <footer class="between">
+        <a href="#top" class="brand"
+          ><img class="logo" alt="" src="/src/assets/brand.svg" /> Life Launcher</a
+        >
+        <div class="actions">
+          <a href="https://github.com/Takuyakou/life-launcher" target="_blank" rel="noopener"
+            >GitHub <i data-i="arrow"></i></a
+          ><a href="/classic/#screen">旧デモ</a><a href="#top">ページ上部へ</a>
+        </div>
+      </footer>
+    </main>
+    <dialog class="app" id="modal" aria-labelledby="dialog-title"></dialog>
+    <script type="module" src="/src/web/main.js"></script>
   </body>
 </html>
